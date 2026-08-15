@@ -50,3 +50,35 @@ Violaciones identificadas en la clase original `OrderProcessor.java`
   `TaxCalculator`, `OrderRepository`, `EmailNotifier` y
   `DiscountStrategy`, inyectadas por constructor, nunca de
   implementaciones concretas resueltas internamente.
+
+## Parte 2 — Análisis de Patrones GoF en Spring
+
+| # | Patrón | Categoría | Clase en Spring |
+|---|--------|-----------|------------------|
+| 1 | Singleton | Creacional | `org.springframework.beans.factory.support.DefaultSingletonBeanRegistry` |
+| 2 | Proxy | Estructural | `org.springframework.aop.framework.JdkDynamicAopProxy` |
+| 3 | Observer | Comportamiento | `org.springframework.context.ApplicationListener` / `SimpleApplicationEventMulticaster` |
+
+Ver el análisis completo, con evidencia de código real y conexión a
+principios SOLID, en `parte-2-analisis-gof-spring/documento-analisis.md`.
+Los fragmentos de código fuente usados como evidencia están en
+`parte-2-analisis-gof-spring/evidencia/`.
+
+## Herramientas utilizadas
+
+- Java 17 (JDK 21 usado para compilar y ejecutar), Apache Maven, VS Code, Git, GitHub
+- Código fuente de Spring Framework (investigación): https://github.com/spring-projects/spring-framework
+
+## Conclusiones
+
+Refactorizar `OrderProcessor` mostró en la práctica algo que en teoría
+suena abstracto: separar responsabilidades no es un ejercicio estético,
+es lo que hace posible sustituir una pieza (por ejemplo, cambiar cómo se
+guarda una orden) sin arriesgar romper las demás. Extraer
+`DiscountStrategy` como interfaz demostró que OCP no elimina la
+necesidad de decidir un algoritmo, solo mueve esa decisión fuera de la
+clase que lo usa. Y encontrar Singleton, Proxy y Observer dentro del
+código real de Spring —no como ejemplos de libro, sino como clases que
+millones de aplicaciones usan todos los días— dejó claro que los
+principios SOLID y los patrones GoF no son contenido de examen: son el
+vocabulario que ya usa el software que se estudia y se usa a diario.
