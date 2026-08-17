@@ -1,7 +1,7 @@
 # Análisis de Patrones de Diseño GoF en Spring Framework
 
 **Nombre:** Nicolás Andrés Palacio Boada
-**Código:** —
+**Código:** 02240131003
 **Curso:** Patrones de Diseño de Software
 **Unidad:** Unidad 1 — Post-contenido, Parte 2
 **Fecha:** 15 de agosto de 2026
